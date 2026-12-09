@@ -1,0 +1,461 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MYBOOAM Labs — Rumah Eksperimen</title>
+<meta name="description" content="MYBOOAM Labs adalah rumah eksperimen mybooam: coba duluan alat, situs, dan ide terbaru — dari platform event sampai crate pembayaran Rust untuk Indonesia.">
+<meta property="og:title" content="MYBOOAM Labs — Rumah Eksperimen">
+<meta property="og:description" content="Jadi yang pertama mencoba. Eksperimen terbaru dari mybooam, dari yang sudah live sampai yang masih di lab.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='13' fill='none' stroke='%23E8381C' stroke-width='4' stroke-dasharray='70 12' stroke-linecap='round'/%3E%3Ccircle cx='16' cy='16' r='4' fill='%23F4EFE6'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#0b0b09; --surface:#141412; --surface-2:#1c1c19; --line:#2a2a26;
+  --text:#f4efe6; --muted:#a8a49a; --faint:#6f6c64;
+  --red:#e8381c; --red-soft:#ff5a3c;
+  --moss:#3e5b4b; --olive:#6b7a3f; --sage:#a8bfae; --sand:#d9c7b2;
+  --clay:#c98f7a; --ochre:#d9a441;
+  --radius:24px; --radius-sm:16px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--text);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.6;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+::selection{background:var(--red);color:#fff}
+.wrap{max-width:1180px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:Archivo,Inter,sans-serif;line-height:1.08;letter-spacing:-.02em;margin:0}
+p{margin:0}
+.mono{font-family:"JetBrains Mono",ui-monospace,monospace}
+
+/* header */
+header{position:sticky;top:0;z-index:20;background:rgba(11,11,9,.86);
+  backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.nav{display:flex;align-items:center;gap:28px;height:64px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.02em}
+.brand .mark{width:30px;height:30px;flex:none}
+.brand b{font-weight:800}
+.brand span{color:var(--red)}
+.nav nav{display:flex;gap:4px;margin-left:auto}
+.nav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
+  padding:8px 14px;border-radius:999px}
+.nav nav a:hover{color:var(--text);background:var(--surface-2)}
+.nav .cta{background:var(--text);color:#111;padding:9px 18px;border-radius:999px;
+  text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
+.nav .cta:hover{background:var(--red);color:#fff}
+@media(max-width:720px){.nav nav{display:none}}
+
+/* hero */
+.hero{padding:88px 0 56px;border-bottom:1px solid var(--line);
+  background:radial-gradient(720px 360px at 85% -10%,rgba(232,56,28,.22),transparent 60%),
+             radial-gradient(560px 300px at 8% 110%,rgba(62,91,75,.35),transparent 60%)}
+.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:"JetBrains Mono",monospace;
+  font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--sage);
+  border:1px solid var(--line);border-radius:999px;padding:7px 14px;background:rgba(20,20,18,.6)}
+.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--red);display:inline-block}
+.hero h1{font-size:clamp(44px,8vw,96px);font-weight:800;margin:28px 0 20px;max-width:12ch}
+.hero h1 em{font-style:normal;color:var(--red)}
+.hero p.lede{font-size:clamp(17px,2.2vw,21px);color:var(--muted);max-width:62ch}
+.hero p.lede strong{color:var(--text);font-weight:600}
+.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:999px;padding:13px 24px;
+  font-size:15px;font-weight:600;text-decoration:none;border:1px solid transparent}
+.btn-primary{background:var(--red);color:#fff}
+.btn-primary:hover{background:var(--red-soft)}
+.btn-ghost{border-color:var(--line);color:var(--text);background:var(--surface)}
+.btn-ghost:hover{border-color:var(--muted)}
+.hero-meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin-top:40px;color:var(--faint);font-size:13px}
+.hero-meta b{color:var(--text);font-size:22px;display:block;font-family:Archivo,sans-serif}
+.hero-meta span{display:block}
+
+/* sections */
+section{padding:72px 0}
+.section-head{display:flex;align-items:end;justify-content:space-between;gap:24px;margin-bottom:28px;flex-wrap:wrap}
+.section-head h2{font-size:clamp(30px,4.5vw,48px);font-weight:700}
+.section-head p{color:var(--muted);max-width:52ch;margin-top:10px}
+.kicker{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;
+  text-transform:uppercase;color:var(--red);margin-bottom:12px}
+
+/* filters */
+.filters{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:28px}
+.chip{border:1px solid var(--line);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:9px 18px;font-size:14px;font-weight:500;cursor:pointer;font-family:inherit}
+.chip:hover{color:var(--text);border-color:var(--muted)}
+.chip[aria-pressed="true"]{background:var(--text);color:#111;border-color:var(--text)}
+.count{color:var(--faint);font-size:14px;margin-left:auto;align-self:center}
+
+/* cards */
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
+@media(max-width:960px){.grid{grid-template-columns:repeat(2,1fr)}}
+@media(max-width:620px){.grid{grid-template-columns:1fr}}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);
+  overflow:hidden;display:flex;flex-direction:column;transition:border-color .2s,transform .2s}
+.card:hover{border-color:var(--muted);transform:translateY(-3px)}
+.card.hidden{display:none}
+.visual{height:168px;position:relative;overflow:hidden;display:flex;align-items:flex-end;padding:18px}
+.visual .mono-mark{font-family:Archivo,sans-serif;font-weight:800;font-size:88px;line-height:.8;
+  letter-spacing:-.04em;color:rgba(255,255,255,.92);text-shadow:0 2px 24px rgba(0,0,0,.25)}
+.visual .dots{position:absolute;inset:0;
+  background-image:radial-gradient(rgba(255,255,255,.28) 1px,transparent 1px);background-size:18px 18px;
+  opacity:.35;mask-image:linear-gradient(160deg,#000 20%,transparent 75%)}
+.v-red{background:linear-gradient(135deg,#e8381c,#8f1d0e)}
+.v-moss{background:linear-gradient(135deg,#3e5b4b,#16241c)}
+.v-olive{background:linear-gradient(135deg,#6b7a3f,#2e3a1a)}
+.v-sage{background:linear-gradient(135deg,#a8bfae,#5c7a66)}
+.v-sand{background:linear-gradient(135deg,#d9c7b2,#8a6f52)}
+.v-clay{background:linear-gradient(135deg,#c98f7a,#7c4636)}
+.v-ochre{background:linear-gradient(135deg,#d9a441,#7a5410)}
+.v-ink{background:linear-gradient(135deg,#2e2e2a,#0b0b09)}
+.v-plum{background:linear-gradient(135deg,#5b4a6b,#241a2e)}
+.card-body{padding:22px 22px 20px;display:flex;flex-direction:column;gap:10px;flex:1}
+.tags{display:flex;gap:8px;flex-wrap:wrap}
+.tag{font-size:12px;font-weight:600;padding:4px 10px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}
+.tag.live{color:#7ddba4;border-color:rgba(125,219,164,.4)}
+.tag.soon{color:var(--ochre);border-color:rgba(217,164,65,.4)}
+.tag.lab{color:var(--sage);border-color:rgba(168,191,174,.4)}
+.card h3{font-size:22px}
+.card p.desc{color:var(--muted);font-size:15px;flex:1}
+.meta{font-size:13px;color:var(--faint);font-family:"JetBrains Mono",monospace}
+.card-cta{margin-top:6px;display:inline-flex;align-items:center;gap:8px;font-weight:600;
+  font-size:15px;text-decoration:none}
+.card-cta:hover{color:var(--red-soft)}
+.card-cta .arrow{transition:transform .2s}
+.card-cta:hover .arrow{transform:translateX(4px)}
+.card-cta.disabled{color:var(--faint);cursor:default}
+
+/* about + graduated */
+.about{background:var(--surface);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.about-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:48px}
+@media(max-width:820px){.about-grid{grid-template-columns:1fr}}
+.about h2{font-size:clamp(30px,4.5vw,44px);margin-bottom:16px}
+.about p{color:var(--muted);margin-bottom:14px;max-width:60ch}
+.about p strong{color:var(--text)}
+.rules{list-style:none;margin:24px 0 0;padding:0;display:grid;gap:12px}
+.rules li{display:flex;gap:12px;align-items:start;color:var(--muted);font-size:15px}
+.rules li b{color:var(--text)}
+.rules .n{flex:none;width:26px;height:26px;border-radius:50%;border:1px solid var(--line);
+  display:grid;place-items:center;font-family:"JetBrains Mono",monospace;font-size:12px;color:var(--sage)}
+.grad-card{background:var(--surface-2);border:1px solid var(--line);border-radius:var(--radius-sm);
+  padding:20px;margin-bottom:14px}
+.grad-card h3{font-size:18px;margin-bottom:6px}
+.grad-card p{font-size:14px;color:var(--muted);margin:0}
+.grad-card .was{font-size:12px;color:var(--faint);font-family:"JetBrains Mono",monospace;margin-top:10px}
+
+/* starter kits */
+.starter{background:var(--surface);border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+.starter + .starter{margin-top:16px}
+.starter h3{font-size:20px}
+.starter p{color:var(--muted);font-size:15px;margin-top:8px;max-width:70ch}
+.code{display:flex;align-items:center;gap:12px;background:#0b0b09;border:1px solid var(--line);
+  border-radius:12px;padding:12px 16px;margin-top:16px;overflow-x:auto}
+.code code{font-family:"JetBrains Mono",monospace;font-size:13.5px;color:var(--sage);white-space:nowrap}
+.code code .dim{color:var(--faint)}
+.copy{margin-left:auto;flex:none;background:var(--surface-2);color:var(--text);border:1px solid var(--line);
+  border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.copy:hover{border-color:var(--muted)}
+
+/* footer */
+footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
+.foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
+.foot h2{font-size:28px;color:var(--text)}
+.foot p{font-size:14px;max-width:44ch;margin-top:10px}
+.foot nav{display:flex;flex-direction:column;gap:8px}
+.foot nav a{color:var(--muted);text-decoration:none;font-size:14px}
+.foot nav a:hover{color:var(--text)}
+.foot .label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
+.small{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);
+  display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="MYBOOAM Labs — beranda">
+      <svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><circle cx="16" cy="16" r="13" fill="none" stroke="#E8381C" stroke-width="4" stroke-dasharray="70 12" stroke-linecap="round"/><circle cx="16" cy="16" r="4" fill="#F4EFE6"/></svg>
+      MYBOOAM&nbsp;<span>Labs</span>
+    </a>
+    <nav aria-label="Navigasi utama">
+      <a href="#eksperimen">Eksperimen</a>
+      <a href="#starter">Starter Kit</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+    <a class="cta" href="https://mybooam.my.id">mybooam.my.id</a>
+  </div>
+</header>
+
+<main id="top">
+  <div class="hero">
+    <div class="wrap">
+      <span class="eyebrow"><i></i> Rumah eksperimen mybooam</span>
+      <h1>Jadi yang pertama <em>mencoba.</em></h1>
+      <p class="lede"><strong>MYBOOAM Labs</strong> adalah tempat ide-ide terbaru dicoba duluan — sebelum jadi produk. Ada yang sudah live, ada yang masih di lab, semuanya bisa kamu coba dan beri masukan.</p>
+      <div class="hero-actions">
+        <a class="btn btn-primary" href="#eksperimen">Lihat eksperimen ↓</a>
+        <a class="btn btn-ghost" href="https://event.mybooam.my.id">Coba DiRuang Bertumbuh</a>
+      </div>
+      <div class="hero-meta">
+        <div><b>9</b><span>eksperimen aktif</span></div>
+        <div><b>2</b><span>sudah lulus dari lab</span></div>
+        <div><b>3</b><span>starter kit siap pakai</span></div>
+      </div>
+    </div>
+  </div>
+
+  <section id="eksperimen" aria-labelledby="exp-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Eksperimen</p>
+          <h2 id="exp-title">Coba duluan, sebelum jadi produk.</h2>
+          <p>Setiap kartu di bawah ini adalah eksperimen nyata yang sedang dikerjakan. Yang berlabel Live bisa langsung dipakai; yang lain masih ditempa di lab.</p>
+        </div>
+      </div>
+
+      <div class="filters" role="group" aria-label="Saring eksperimen">
+        <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+        <button class="chip" data-filter="web" aria-pressed="false">Web</button>
+        <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
+        <button class="chip" data-filter="pembayaran" aria-pressed="false">Pembayaran</button>
+        <button class="chip" data-filter="game" aria-pressed="false">Game</button>
+        <button class="chip" data-filter="film" aria-pressed="false">Film</button>
+        <span class="count" id="count">9 eksperimen</span>
+      </div>
+
+      <div class="grid" id="grid">
+
+        <article class="card" data-cat="web">
+          <div class="visual v-moss"><span class="dots"></span><span class="mono-mark">DiR</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag live">● Live</span><span class="tag">Web</span><span class="tag">Event</span></div>
+            <h3>DiRuang Bertumbuh</h3>
+            <p class="desc">Platform event organizer: buat event, jual tiket, dan check-in QR. Bouquet Flower, Yoga, Pilates, Fun Run, Baking Class, dan Decoration Cake.</p>
+            <p class="meta">Rust Axum · SvelteKit · Neon · Midtrans</p>
+            <a class="card-cta" href="https://event.mybooam.my.id">Coba sekarang <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web">
+          <div class="visual v-red"><span class="dots"></span><span class="mono-mark">MYB</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag live">● Live</span><span class="tag">Web</span><span class="tag">Studio</span></div>
+            <h3>MYBOOAM</h3>
+            <p class="desc">Situs brand studio — karya, layanan, dan playground interaktif. AI Assistant, pencarian AI, dan Lagoon Playground dengan morph 6 bentuk.</p>
+            <p class="meta">Rust Axum · SvelteKit · Pinecone · Neon</p>
+            <a class="card-cta" href="https://mybooam.my.id">Kunjungi situs <span class="arrow">→</span></a>
+          </div>
+        </article>
+
+        <article class="card" data-cat="pembayaran">
+          <div class="visual v-ochre"><span class="dots"></span><span class="mono-mark">bay</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag soon">Segera hadir</span><span class="tag">Pembayaran</span><span class="tag">Rust</span></div>
+            <h3>bayar-id</h3>
+            <p class="desc">Crate Rust pembayaran Indonesia: Midtrans Snap/Core, Xendit Invoices, QRIS, virtual account, dan e-wallet — dengan verifikasi webhook SHA-512.</p>
+            <p class="meta">Rust · crates.io · v0.1.0 · MIT / Apache-2.0</p>
+            <span class="card-cta disabled">v0.1.0 — segera di crates.io</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div class="visual v-sage"><span class="dots"></span><span class="mono-mark">ThF</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">AI</span><span class="tag">WordPress</span></div>
+            <h3>ThemeForge AI</h3>
+            <p class="desc">Generator tema WordPress yang berjalan lokal: tulis brief, dapat tema utuh. Model gratis, tanpa server mahal.</p>
+            <p class="meta">Local-first · UNOROUTER :free</p>
+            <span class="card-cta disabled">Di lab — belum dibuka</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="ai">
+          <div class="visual v-ink"><span class="dots"></span><span class="mono-mark">Jar</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">AI</span><span class="tag">Asisten</span></div>
+            <h3>Jarvis</h3>
+            <p class="desc">Model anak Muse: asisten berbahasa Indonesia yang sopan, hemat, dan tahu batas. Fase 1 berjalan di atas Muse Spark 1.3.</p>
+            <p class="meta">Muse Spark 1.3 · Bahasa Indonesia</p>
+            <span class="card-cta disabled">Di lab — Fase 1</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web">
+          <div class="visual v-clay"><span class="dots"></span><span class="mono-mark">BSw</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">Web</span><span class="tag">Keamanan</span></div>
+            <h3>BountySwarm</h3>
+            <p class="desc">Command center bug bounty lokal: empat agen memindai, menguji, dan melaporkan — semua dari mesin sendiri.</p>
+            <p class="meta">Tauri · Rust · nmap / nuclei / sqlmap</p>
+            <span class="card-cta disabled">Di lab — migrasi Tauri</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="game">
+          <div class="visual v-olive"><span class="dots"></span><span class="mono-mark">M&amp;M</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">Game</span><span class="tag">Unity</span></div>
+            <h3>Merge and Mask</h3>
+            <p class="desc">Game Unity 6: gabungkan, samarkan, dan selesaikan puzzle heksagonal. Sprint demi sprint, teruji 59/59.</p>
+            <p class="meta">Unity 6 · URP · C#</p>
+            <span class="card-cta disabled">Di lab — Sprint 2</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="film">
+          <div class="visual v-plum"><span class="dots"></span><span class="mono-mark">Bid</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag soon">Produksi</span><span class="tag">Film</span><span class="tag">Fantasi</span></div>
+            <h3>Bidadari Mandi</h3>
+            <p class="desc">Film pendek fantasi romansa Indonesia, 7–9 menit. Dua episode, wajah Sunda, dan busana desa Priangan Timur.</p>
+            <p class="meta">Film pendek · 2 episode</p>
+            <span class="card-cta disabled">Produksi — segera tayang</span>
+          </div>
+        </article>
+
+        <article class="card" data-cat="web">
+          <div class="visual v-sand"><span class="dots"></span><span class="mono-mark">Vid</span></div>
+          <div class="card-body">
+            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">Web</span><span class="tag">Video</span></div>
+            <h3>Video Editor</h3>
+            <p class="desc">Editor video gaya CapCut di web: naskah → video → suara → lip-sync → edit. Alur drama, bukan sekadar potong-klip.</p>
+            <p class="meta">Web · Multi-provider LLM</p>
+            <span class="card-cta disabled">Di lab — MVP</span>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+  <section id="starter" aria-labelledby="starter-title">
+    <div class="wrap">
+      <div class="section-head">
+        <div>
+          <p class="kicker">Starter Kit</p>
+          <h2 id="starter-title">Mulai dari sini.</h2>
+          <p>Tiga fondasi yang dipakai hampir semua eksperimen di atas — siap dipakai untuk proyekmu sendiri.</p>
+        </div>
+      </div>
+
+      <div class="starter">
+        <h3>bayar-id — pembayaran Indonesia untuk Rust</h3>
+        <p>Satu trait kecil di atas provider yang memang dipakai di Indonesia. Midtrans dan Xendit, QRIS, virtual account, e-wallet, plus verifikasi webhook.</p>
+        <div class="code"><code>cargo add bayar-id</code><button class="copy" data-copy="cargo add bayar-id">Salin</button></div>
+      </div>
+
+      <div class="starter">
+        <h3>Rust Axum + SvelteKit — stack situs MYBOOAM</h3>
+        <p>Backend Rust (Axum + SQLx) di Cloudflare Workers, database Neon Postgres, frontend SvelteKit. Pola yang sama menjalankan mybooam.my.id dan event.mybooam.my.id.</p>
+        <div class="code"><code><span class="dim">git clone</span> https://github.com/mybooam/mybooam-website</code><button class="copy" data-copy="git clone https://github.com/mybooam/mybooam-website">Salin</button></div>
+      </div>
+
+      <div class="starter">
+        <h3>DiRuang Bertumbuh — starter platform event</h3>
+        <p>Event, tiket, kupon, dan check-in QR dengan checkout Midtrans dan pengiriman email Resend. Titik awal kalau kamu mau membangun EO sendiri.</p>
+        <div class="code"><code><span class="dim">git clone</span> https://github.com/mybooam/diruang-bertumbuh</code><button class="copy" data-copy="git clone https://github.com/mybooam/diruang-bertumbuh">Salin</button></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="about" id="tentang" aria-labelledby="about-title">
+    <div class="wrap about-grid">
+      <div>
+        <p class="kicker">Tentang Labs</p>
+        <h2 id="about-title">Setiap eksperimen berawal dari ide yang berani.</h2>
+        <p>Di MYBOOAM Labs, ide tidak langsung jadi produk. Ia dicoba dulu — dibangun kecil, diuji di depan orang, lalu diputuskan: <strong>dilanjutkan, diubah, atau ditinggalkan.</strong> Eksperimen yang bertahan akan tumbuh jadi produk yang kamu pakai setiap hari.</p>
+        <p>Masukanmu membentuk arahnya. Coba yang live, dan kabari apa yang berhasil — dan apa yang belum.</p>
+        <ul class="rules">
+          <li><span class="n">1</span><span><b>Dibangun kecil, diuji nyata.</b> Tidak ada eksperimen yang hanya jadi slide.</span></li>
+          <li><span class="n">2</span><span><b>Jujur soal status.</b> Live berarti bisa dipakai; Di lab berarti masih ditempa.</span></li>
+          <li><span class="n">3</span><span><b>Yang lulus, keluar dari lab.</b> Begitu matang, eksperimen jadi produk mandiri.</span></li>
+        </ul>
+      </div>
+      <div>
+        <p class="kicker">Setelah lulus dari lab</p>
+        <div class="grad-card">
+          <h3>DiRuang Bertumbuh</h3>
+          <p>Platform event live — checkout Midtrans terbukti ujung ke ujung, dari Snap sampai QR tiket.</p>
+          <p class="was">Dulu: eksperimen checkout · Kini: event.mybooam.my.id</p>
+        </div>
+        <div class="grad-card">
+          <h3>MYBOOAM</h3>
+          <p>Situs brand studio — AI Assistant, pencarian AI, dan Lagoon Playground yang dulu semuanya eksperimen.</p>
+          <p class="was">Dulu: eksperimen situs · Kini: mybooam.my.id</p>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div>
+        <h2>MYBOOAM Labs</h2>
+        <p>Rumah eksperimen mybooam. Coba duluan, beri masukan, dan bantu bentuk produk berikutnya.</p>
+      </div>
+      <nav aria-label="Tautan produk">
+        <span class="label">Produk</span>
+        <a href="https://mybooam.my.id">mybooam.my.id</a>
+        <a href="https://event.mybooam.my.id">event.mybooam.my.id</a>
+        <a href="https://github.com/mybooam">github.com/mybooam</a>
+      </nav>
+      <nav aria-label="Tautan halaman">
+        <span class="label">Halaman</span>
+        <a href="#eksperimen">Eksperimen</a>
+        <a href="#starter">Starter Kit</a>
+        <a href="#tentang">Tentang</a>
+      </nav>
+    </div>
+    <div class="small">
+      <span>© 2026 MYBOOAM Labs — dibuat dengan rasa ingin tahu.</span>
+      <span>Terinspirasi strukturnya dari labs.google — isi dan karya sepenuhnya MYBOOAM.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function(){
+  // Filter eksperimen
+  var chips = document.querySelectorAll('.chip[data-filter]');
+  var cards = document.querySelectorAll('#grid .card');
+  var count = document.getElementById('count');
+  chips.forEach(function(chip){
+    chip.addEventListener('click', function(){
+      chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
+      chip.setAttribute('aria-pressed','true');
+      var f = chip.getAttribute('data-filter'), n = 0;
+      cards.forEach(function(card){
+        var show = f === 'all' || card.getAttribute('data-cat') === f;
+        card.classList.toggle('hidden', !show);
+        if (show) n++;
+      });
+      count.textContent = n + (n === 1 ? ' eksperimen' : ' eksperimen');
+    });
+  });
+  // Salin perintah starter kit
+  document.querySelectorAll('.copy').forEach(function(btn){
+    btn.addEventListener('click', function(){
+      var text = btn.getAttribute('data-copy');
+      function done(){ btn.textContent = 'Tersalin ✓'; setTimeout(function(){ btn.textContent = 'Salin'; }, 1600); }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
+      } else { fallback(); }
+      function fallback(){
+        var ta = document.createElement('textarea');
+        ta.value = text; document.body.appendChild(ta); ta.select();
+        try { document.execCommand('copy'); } catch(e){}
+        document.body.removeChild(ta); done();
+      }
+    });
+  });
+})();
+</script>
+</body>
+</html>
