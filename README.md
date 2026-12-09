@@ -12,6 +12,10 @@ Live: **https://mybooam.github.io**
 - `index.html` — satu halaman statis, tanpa build step. HTML + CSS + JS seperlunya.
 - Filter eksperimen (Semua / Web / AI / Pembayaran / Game) dan tombol
   salin untuk perintah starter kit.
+- Switcher bahasa ID / EN di header: seluruh teks halaman punya terjemahan
+  Inggris (kamus `STRINGS` di `<script>`), pilihan tersimpan di
+  `localStorage`, dan default mengikuti bahasa browser bila belum pernah
+  dipilih.
 - Palet MYBOOAM: krem `#F4EFE6`, merah `#E8381C`, di atas latar gelap ala Labs.
 
 ## Menambah eksperimen baru

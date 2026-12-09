@@ -36,7 +36,7 @@ p{margin:0}
 /* header */
 header{position:sticky;top:0;z-index:20;background:rgba(11,11,9,.86);
   backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
-.nav{display:flex;align-items:center;gap:28px;height:64px}
+.nav{display:flex;align-items:center;gap:16px;height:64px}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-family:Archivo,sans-serif;font-weight:800;letter-spacing:.02em}
 .brand .mark{width:30px;height:30px;flex:none}
 .brand b{font-weight:800}
@@ -45,10 +45,15 @@ header{position:sticky;top:0;z-index:20;background:rgba(11,11,9,.86);
 .nav nav a{color:var(--muted);text-decoration:none;font-size:14px;font-weight:500;
   padding:8px 14px;border-radius:999px}
 .nav nav a:hover{color:var(--text);background:var(--surface-2)}
+.lang{display:flex;flex:none;border:1px solid var(--line);border-radius:999px;overflow:hidden;background:var(--surface)}
+.lang-btn{background:transparent;color:var(--muted);border:0;padding:7px 13px;
+  font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
+.lang-btn:hover{color:var(--text)}
+.lang-btn[aria-pressed="true"]{background:var(--text);color:#111}
 .nav .cta{background:var(--text);color:#111;padding:9px 18px;border-radius:999px;
   text-decoration:none;font-size:14px;font-weight:600;white-space:nowrap}
 .nav .cta:hover{background:var(--red);color:#fff}
-@media(max-width:720px){.nav nav{display:none}}
+@media(max-width:720px){.nav nav{display:none}.nav .cta{display:none}}
 
 /* hero */
 .hero{padding:88px 0 56px;border-bottom:1px solid var(--line);
@@ -182,10 +187,14 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
       MYBOOAM&nbsp;<span>Labs</span>
     </a>
     <nav aria-label="Navigasi utama">
-      <a href="#eksperimen">Eksperimen</a>
-      <a href="#starter">Starter Kit</a>
-      <a href="#tentang">Tentang</a>
+      <a href="#eksperimen" data-i18n="nav-exp">Eksperimen</a>
+      <a href="#starter" data-i18n="nav-starter">Starter Kit</a>
+      <a href="#tentang" data-i18n="nav-about">Tentang</a>
     </nav>
+    <div class="lang" role="group" aria-label="Bahasa / Language">
+      <button class="lang-btn" data-lang="id" aria-pressed="true">ID</button>
+      <button class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
+    </div>
     <a class="cta" href="https://mybooam.my.id">mybooam.my.id</a>
   </div>
 </header>
@@ -193,17 +202,17 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
 <main id="top">
   <div class="hero">
     <div class="wrap">
-      <span class="eyebrow"><i></i> Rumah eksperimen mybooam</span>
-      <h1>Jadi yang pertama <em>mencoba.</em></h1>
-      <p class="lede"><strong>MYBOOAM Labs</strong> adalah tempat ide-ide terbaru dicoba duluan — sebelum jadi produk. Ada yang sudah live, ada yang masih di lab, semuanya bisa kamu coba dan beri masukan.</p>
+      <span class="eyebrow"><i></i><span data-i18n="hero-eyebrow">Rumah eksperimen mybooam</span></span>
+      <h1 data-i18n="hero-h1">Jadi yang pertama <em>mencoba.</em></h1>
+      <p class="lede" data-i18n="hero-lede"><strong>MYBOOAM Labs</strong> adalah tempat ide-ide terbaru dicoba duluan — sebelum jadi produk. Ada yang sudah live, ada yang masih di lab, semuanya bisa kamu coba dan beri masukan.</p>
       <div class="hero-actions">
-        <a class="btn btn-primary" href="#eksperimen">Lihat eksperimen ↓</a>
-        <a class="btn btn-ghost" href="https://event.mybooam.my.id">Coba DiRuang Bertumbuh</a>
+        <a class="btn btn-primary" href="#eksperimen" data-i18n="hero-cta1">Lihat eksperimen ↓</a>
+        <a class="btn btn-ghost" href="https://event.mybooam.my.id" data-i18n="hero-cta2">Coba DiRuang Bertumbuh</a>
       </div>
       <div class="hero-meta">
-        <div><b>8</b><span>eksperimen aktif</span></div>
-        <div><b>2</b><span>sudah lulus dari lab</span></div>
-        <div><b>3</b><span>starter kit siap pakai</span></div>
+        <div><b>8</b><span data-i18n="stat1">eksperimen aktif</span></div>
+        <div><b>2</b><span data-i18n="stat2">sudah lulus dari lab</span></div>
+        <div><b>3</b><span data-i18n="stat3">starter kit siap pakai</span></div>
       </div>
     </div>
   </div>
@@ -212,18 +221,18 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">Eksperimen</p>
-          <h2 id="exp-title">Coba duluan, sebelum jadi produk.</h2>
-          <p>Setiap kartu di bawah ini adalah eksperimen nyata yang sedang dikerjakan. Yang berlabel Live bisa langsung dipakai; yang lain masih ditempa di lab.</p>
+          <p class="kicker" data-i18n="exp-kicker">Eksperimen</p>
+          <h2 id="exp-title" data-i18n="exp-title">Coba duluan, sebelum jadi produk.</h2>
+          <p data-i18n="exp-desc">Setiap kartu di bawah ini adalah eksperimen nyata yang sedang dikerjakan. Yang berlabel Live bisa langsung dipakai; yang lain masih ditempa di lab.</p>
         </div>
       </div>
 
       <div class="filters" role="group" aria-label="Saring eksperimen">
-        <button class="chip" data-filter="all" aria-pressed="true">Semua</button>
+        <button class="chip" data-filter="all" aria-pressed="true" data-i18n="chip-all">Semua</button>
         <button class="chip" data-filter="web" aria-pressed="false">Web</button>
         <button class="chip" data-filter="ai" aria-pressed="false">AI</button>
-        <button class="chip" data-filter="pembayaran" aria-pressed="false">Pembayaran</button>
-        <button class="chip" data-filter="game" aria-pressed="false">Game</button>
+        <button class="chip" data-filter="pembayaran" aria-pressed="false" data-i18n="chip-pay">Pembayaran</button>
+        <button class="chip" data-filter="game" aria-pressed="false" data-i18n="chip-game">Game</button>
         <span class="count" id="count">8 eksperimen</span>
       </div>
 
@@ -234,9 +243,9 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
           <div class="card-body">
             <div class="tags"><span class="tag live">● Live</span><span class="tag">Web</span><span class="tag">Event</span></div>
             <h3>DiRuang Bertumbuh</h3>
-            <p class="desc">Platform event organizer: buat event, jual tiket, dan check-in QR. Bouquet Flower, Yoga, Pilates, Fun Run, Baking Class, dan Decoration Cake.</p>
+            <p class="desc" data-i18n="card-diruang-desc">Platform event organizer: buat event, jual tiket, dan check-in QR. Bouquet Flower, Yoga, Pilates, Fun Run, Baking Class, dan Decoration Cake.</p>
             <p class="meta">Rust Axum · SvelteKit · Neon · Midtrans</p>
-            <a class="card-cta" href="https://event.mybooam.my.id">Coba sekarang <span class="arrow">→</span></a>
+            <a class="card-cta" href="https://event.mybooam.my.id"><span data-i18n="card-diruang-cta">Coba sekarang</span> <span class="arrow">→</span></a>
           </div>
         </article>
 
@@ -245,75 +254,75 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
           <div class="card-body">
             <div class="tags"><span class="tag live">● Live</span><span class="tag">Web</span><span class="tag">Studio</span></div>
             <h3>MYBOOAM</h3>
-            <p class="desc">Situs brand studio — karya, layanan, dan playground interaktif. AI Assistant, pencarian AI, dan Lagoon Playground dengan morph 6 bentuk.</p>
+            <p class="desc" data-i18n="card-mybooam-desc">Situs brand studio — karya, layanan, dan playground interaktif. AI Assistant, pencarian AI, dan Lagoon Playground dengan morph 6 bentuk.</p>
             <p class="meta">Rust Axum · SvelteKit · Pinecone · Neon</p>
-            <a class="card-cta" href="https://mybooam.my.id">Kunjungi situs <span class="arrow">→</span></a>
+            <a class="card-cta" href="https://mybooam.my.id"><span data-i18n="card-mybooam-cta">Kunjungi situs</span> <span class="arrow">→</span></a>
           </div>
         </article>
 
         <article class="card" data-cat="pembayaran">
-          <div class="visual v-ochre"><span class="dots"></span><span class="mono-mark">bay</span></div>
+          <div class="visual v-ochre"><span class="dots"></span><span class="mono-mark">pay</span></div>
           <div class="card-body">
-            <div class="tags"><span class="tag soon">Segera hadir</span><span class="tag">Pembayaran</span><span class="tag">Rust</span></div>
-            <h3>bayar-id</h3>
-            <p class="desc">Crate Rust pembayaran Indonesia: Midtrans Snap/Core, Xendit Invoices, QRIS, virtual account, dan e-wallet — dengan verifikasi webhook SHA-512.</p>
+            <div class="tags"><span class="tag soon" data-i18n="tag-soon">Segera hadir</span><span class="tag" data-i18n="tag-pay">Pembayaran</span><span class="tag">Rust</span></div>
+            <h3>payment-id</h3>
+            <p class="desc" data-i18n="card-payment-desc">Crate Rust pembayaran Indonesia: Midtrans Snap/Core, Xendit Invoices, QRIS, virtual account, dan e-wallet — dengan verifikasi webhook SHA-512.</p>
             <p class="meta">Rust · crates.io · v0.1.0 · MIT / Apache-2.0</p>
-            <span class="card-cta disabled">v0.1.0 — segera di crates.io</span>
+            <span class="card-cta disabled" data-i18n="card-payment-cta">v0.1.0 — segera di crates.io</span>
           </div>
         </article>
 
         <article class="card" data-cat="ai">
           <div class="visual v-sage"><span class="dots"></span><span class="mono-mark">ThF</span></div>
           <div class="card-body">
-            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">AI</span><span class="tag">WordPress</span></div>
+            <div class="tags"><span class="tag lab" data-i18n="tag-lab">Di lab</span><span class="tag">AI</span><span class="tag">WordPress</span></div>
             <h3>ThemeForge AI</h3>
-            <p class="desc">Generator tema WordPress yang berjalan lokal: tulis brief, dapat tema utuh. Model gratis, tanpa server mahal.</p>
+            <p class="desc" data-i18n="card-themeforge-desc">Generator tema WordPress yang berjalan lokal: tulis brief, dapat tema utuh. Model gratis, tanpa server mahal.</p>
             <p class="meta">Local-first · UNOROUTER :free</p>
-            <span class="card-cta disabled">Di lab — belum dibuka</span>
+            <span class="card-cta disabled" data-i18n="card-themeforge-cta">Di lab — belum dibuka</span>
           </div>
         </article>
 
         <article class="card" data-cat="ai">
           <div class="visual v-ink"><span class="dots"></span><span class="mono-mark">Jar</span></div>
           <div class="card-body">
-            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">AI</span><span class="tag">Asisten</span></div>
+            <div class="tags"><span class="tag lab" data-i18n="tag-lab">Di lab</span><span class="tag">AI</span><span class="tag" data-i18n="tag-assistant">Asisten</span></div>
             <h3>Jarvis</h3>
-            <p class="desc">Model anak Muse: asisten berbahasa Indonesia yang sopan, hemat, dan tahu batas. Fase 1 berjalan di atas Muse Spark 1.3.</p>
+            <p class="desc" data-i18n="card-jarvis-desc">Model anak Muse: asisten berbahasa Indonesia yang sopan, hemat, dan tahu batas. Fase 1 berjalan di atas Muse Spark 1.3.</p>
             <p class="meta">Muse Spark 1.3 · Bahasa Indonesia</p>
-            <span class="card-cta disabled">Di lab — Fase 1</span>
+            <span class="card-cta disabled" data-i18n="card-jarvis-cta">Di lab — Fase 1</span>
           </div>
         </article>
 
         <article class="card" data-cat="web">
           <div class="visual v-clay"><span class="dots"></span><span class="mono-mark">BSw</span></div>
           <div class="card-body">
-            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">Web</span><span class="tag">Keamanan</span></div>
+            <div class="tags"><span class="tag lab" data-i18n="tag-lab">Di lab</span><span class="tag">Web</span><span class="tag" data-i18n="tag-security">Keamanan</span></div>
             <h3>BountySwarm</h3>
-            <p class="desc">Command center bug bounty lokal: empat agen memindai, menguji, dan melaporkan — semua dari mesin sendiri.</p>
+            <p class="desc" data-i18n="card-bounty-desc">Command center bug bounty lokal: empat agen memindai, menguji, dan melaporkan — semua dari mesin sendiri.</p>
             <p class="meta">Tauri · Rust · nmap / nuclei / sqlmap</p>
-            <span class="card-cta disabled">Di lab — migrasi Tauri</span>
+            <span class="card-cta disabled" data-i18n="card-bounty-cta">Di lab — migrasi Tauri</span>
           </div>
         </article>
 
         <article class="card" data-cat="game">
           <div class="visual v-olive"><span class="dots"></span><span class="mono-mark">M&amp;M</span></div>
           <div class="card-body">
-            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">Game</span><span class="tag">Unity</span></div>
+            <div class="tags"><span class="tag lab" data-i18n="tag-lab">Di lab</span><span class="tag">Game</span><span class="tag">Unity</span></div>
             <h3>Merge and Mask</h3>
-            <p class="desc">Game Unity 6: gabungkan, samarkan, dan selesaikan puzzle heksagonal. Sprint demi sprint, teruji 59/59.</p>
+            <p class="desc" data-i18n="card-merge-desc">Game Unity 6: gabungkan, samarkan, dan selesaikan puzzle heksagonal. Sprint demi sprint, teruji 59/59.</p>
             <p class="meta">Unity 6 · URP · C#</p>
-            <span class="card-cta disabled">Di lab — Sprint 2</span>
+            <span class="card-cta disabled" data-i18n="card-merge-cta">Di lab — Sprint 2</span>
           </div>
         </article>
 
         <article class="card" data-cat="web">
           <div class="visual v-sand"><span class="dots"></span><span class="mono-mark">Vid</span></div>
           <div class="card-body">
-            <div class="tags"><span class="tag lab">Di lab</span><span class="tag">Web</span><span class="tag">Video</span></div>
+            <div class="tags"><span class="tag lab" data-i18n="tag-lab">Di lab</span><span class="tag">Web</span><span class="tag">Video</span></div>
             <h3>Video Editor</h3>
-            <p class="desc">Editor video gaya CapCut di web: naskah → video → suara → lip-sync → edit. Alur drama, bukan sekadar potong-klip.</p>
+            <p class="desc" data-i18n="card-video-desc">Editor video gaya CapCut di web: naskah → video → suara → lip-sync → edit. Alur drama, bukan sekadar potong-klip.</p>
             <p class="meta">Web · Multi-provider LLM</p>
-            <span class="card-cta disabled">Di lab — MVP</span>
+            <span class="card-cta disabled" data-i18n="card-video-cta">Di lab — MVP</span>
           </div>
         </article>
 
@@ -325,27 +334,27 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
     <div class="wrap">
       <div class="section-head">
         <div>
-          <p class="kicker">Starter Kit</p>
-          <h2 id="starter-title">Mulai dari sini.</h2>
-          <p>Tiga fondasi yang dipakai hampir semua eksperimen di atas — siap dipakai untuk proyekmu sendiri.</p>
+          <p class="kicker" data-i18n="st-kicker">Starter Kit</p>
+          <h2 id="starter-title" data-i18n="st-title">Mulai dari sini.</h2>
+          <p data-i18n="st-desc">Tiga fondasi yang dipakai hampir semua eksperimen di atas — siap dipakai untuk proyekmu sendiri.</p>
         </div>
       </div>
 
       <div class="starter">
-        <h3>bayar-id — pembayaran Indonesia untuk Rust</h3>
-        <p>Satu trait kecil di atas provider yang memang dipakai di Indonesia. Midtrans dan Xendit, QRIS, virtual account, e-wallet, plus verifikasi webhook.</p>
-        <div class="code"><code>cargo add bayar-id</code><button class="copy" data-copy="cargo add bayar-id">Salin</button></div>
+        <h3 data-i18n="st1-title">payment-id — pembayaran Indonesia untuk Rust</h3>
+        <p data-i18n="st1-desc">Satu trait kecil di atas provider yang memang dipakai di Indonesia. Midtrans dan Xendit, QRIS, virtual account, e-wallet, plus verifikasi webhook.</p>
+        <div class="code"><code>cargo add payment-id</code><button class="copy" data-copy="cargo add payment-id">Salin</button></div>
       </div>
 
       <div class="starter">
-        <h3>Rust Axum + SvelteKit — stack situs MYBOOAM</h3>
-        <p>Backend Rust (Axum + SQLx) di Cloudflare Workers, database Neon Postgres, frontend SvelteKit. Pola yang sama menjalankan mybooam.my.id dan event.mybooam.my.id.</p>
+        <h3 data-i18n="st2-title">Rust Axum + SvelteKit — stack situs MYBOOAM</h3>
+        <p data-i18n="st2-desc">Backend Rust (Axum + SQLx) di Cloudflare Workers, database Neon Postgres, frontend SvelteKit. Pola yang sama menjalankan mybooam.my.id dan event.mybooam.my.id.</p>
         <div class="code"><code><span class="dim">git clone</span> https://github.com/mybooam/mybooam-website</code><button class="copy" data-copy="git clone https://github.com/mybooam/mybooam-website">Salin</button></div>
       </div>
 
       <div class="starter">
-        <h3>DiRuang Bertumbuh — starter platform event</h3>
-        <p>Event, tiket, kupon, dan check-in QR dengan checkout Midtrans dan pengiriman email Resend. Titik awal kalau kamu mau membangun EO sendiri.</p>
+        <h3 data-i18n="st3-title">DiRuang Bertumbuh — starter platform event</h3>
+        <p data-i18n="st3-desc">Event, tiket, kupon, dan check-in QR dengan checkout Midtrans dan pengiriman email Resend. Titik awal kalau kamu mau membangun EO sendiri.</p>
         <div class="code"><code><span class="dim">git clone</span> https://github.com/mybooam/diruang-bertumbuh</code><button class="copy" data-copy="git clone https://github.com/mybooam/diruang-bertumbuh">Salin</button></div>
       </div>
     </div>
@@ -354,27 +363,27 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
   <section class="about" id="tentang" aria-labelledby="about-title">
     <div class="wrap about-grid">
       <div>
-        <p class="kicker">Tentang Labs</p>
-        <h2 id="about-title">Setiap eksperimen berawal dari ide yang berani.</h2>
-        <p>Di MYBOOAM Labs, ide tidak langsung jadi produk. Ia dicoba dulu — dibangun kecil, diuji di depan orang, lalu diputuskan: <strong>dilanjutkan, diubah, atau ditinggalkan.</strong> Eksperimen yang bertahan akan tumbuh jadi produk yang kamu pakai setiap hari.</p>
-        <p>Masukanmu membentuk arahnya. Coba yang live, dan kabari apa yang berhasil — dan apa yang belum.</p>
+        <p class="kicker" data-i18n="ab-kicker">Tentang Labs</p>
+        <h2 id="about-title" data-i18n="ab-title">Setiap eksperimen berawal dari ide yang berani.</h2>
+        <p data-i18n="ab-p1">Di MYBOOAM Labs, ide tidak langsung jadi produk. Ia dicoba dulu — dibangun kecil, diuji di depan orang, lalu diputuskan: <strong>dilanjutkan, diubah, atau ditinggalkan.</strong> Eksperimen yang bertahan akan tumbuh jadi produk yang kamu pakai setiap hari.</p>
+        <p data-i18n="ab-p2">Masukanmu membentuk arahnya. Coba yang live, dan kabari apa yang berhasil — dan apa yang belum.</p>
         <ul class="rules">
-          <li><span class="n">1</span><span><b>Dibangun kecil, diuji nyata.</b> Tidak ada eksperimen yang hanya jadi slide.</span></li>
-          <li><span class="n">2</span><span><b>Jujur soal status.</b> Live berarti bisa dipakai; Di lab berarti masih ditempa.</span></li>
-          <li><span class="n">3</span><span><b>Yang lulus, keluar dari lab.</b> Begitu matang, eksperimen jadi produk mandiri.</span></li>
+          <li><span class="n">1</span><span data-i18n="rule1"><b>Dibangun kecil, diuji nyata.</b> Tidak ada eksperimen yang hanya jadi slide.</span></li>
+          <li><span class="n">2</span><span data-i18n="rule2"><b>Jujur soal status.</b> Live berarti bisa dipakai; Di lab berarti masih ditempa.</span></li>
+          <li><span class="n">3</span><span data-i18n="rule3"><b>Yang lulus, keluar dari lab.</b> Begitu matang, eksperimen jadi produk mandiri.</span></li>
         </ul>
       </div>
       <div>
-        <p class="kicker">Setelah lulus dari lab</p>
+        <p class="kicker" data-i18n="grad-kicker">Setelah lulus dari lab</p>
         <div class="grad-card">
           <h3>DiRuang Bertumbuh</h3>
-          <p>Platform event live — checkout Midtrans terbukti ujung ke ujung, dari Snap sampai QR tiket.</p>
-          <p class="was">Dulu: eksperimen checkout · Kini: event.mybooam.my.id</p>
+          <p data-i18n="grad1-desc">Platform event live — checkout Midtrans terbukti ujung ke ujung, dari Snap sampai QR tiket.</p>
+          <p class="was" data-i18n="grad1-was">Dulu: eksperimen checkout · Kini: event.mybooam.my.id</p>
         </div>
         <div class="grad-card">
           <h3>MYBOOAM</h3>
-          <p>Situs brand studio — AI Assistant, pencarian AI, dan Lagoon Playground yang dulu semuanya eksperimen.</p>
-          <p class="was">Dulu: eksperimen situs · Kini: mybooam.my.id</p>
+          <p data-i18n="grad2-desc">Situs brand studio — AI Assistant, pencarian AI, dan Lagoon Playground yang dulu semuanya eksperimen.</p>
+          <p class="was" data-i18n="grad2-was">Dulu: eksperimen situs · Kini: mybooam.my.id</p>
         </div>
       </div>
     </div>
@@ -386,34 +395,182 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
     <div class="foot">
       <div>
         <h2>MYBOOAM Labs</h2>
-        <p>Rumah eksperimen mybooam. Coba duluan, beri masukan, dan bantu bentuk produk berikutnya.</p>
+        <p data-i18n="foot-desc">Rumah eksperimen mybooam. Coba duluan, beri masukan, dan bantu bentuk produk berikutnya.</p>
       </div>
       <nav aria-label="Tautan produk">
-        <span class="label">Produk</span>
+        <span class="label" data-i18n="foot-products">Produk</span>
         <a href="https://mybooam.my.id">mybooam.my.id</a>
         <a href="https://event.mybooam.my.id">event.mybooam.my.id</a>
         <a href="https://github.com/mybooam">github.com/mybooam</a>
       </nav>
       <nav aria-label="Tautan halaman">
-        <span class="label">Halaman</span>
-        <a href="#eksperimen">Eksperimen</a>
-        <a href="#starter">Starter Kit</a>
-        <a href="#tentang">Tentang</a>
+        <span class="label" data-i18n="foot-pages">Halaman</span>
+        <a href="#eksperimen" data-i18n="nav-exp">Eksperimen</a>
+        <a href="#starter" data-i18n="nav-starter">Starter Kit</a>
+        <a href="#tentang" data-i18n="nav-about">Tentang</a>
       </nav>
     </div>
     <div class="small">
-      <span>© 2026 MYBOOAM Labs — dibuat dengan rasa ingin tahu.</span>
-      <span>Terinspirasi strukturnya dari labs.google — isi dan karya sepenuhnya MYBOOAM.</span>
+      <span data-i18n="foot-copy">© 2026 MYBOOAM Labs — dibuat dengan rasa ingin tahu.</span>
+      <span data-i18n="foot-note">Terinspirasi strukturnya dari labs.google — isi dan karya sepenuhnya MYBOOAM.</span>
     </div>
   </div>
 </footer>
 
 <script>
 (function(){
+  var STRINGS = {
+    id: {
+      title: "MYBOOAM Labs — Rumah Eksperimen",
+      "nav-exp": "Eksperimen", "nav-starter": "Starter Kit", "nav-about": "Tentang",
+      "hero-eyebrow": "Rumah eksperimen mybooam",
+      "hero-h1": "Jadi yang pertama <em>mencoba.</em>",
+      "hero-lede": "<strong>MYBOOAM Labs</strong> adalah tempat ide-ide terbaru dicoba duluan — sebelum jadi produk. Ada yang sudah live, ada yang masih di lab, semuanya bisa kamu coba dan beri masukan.",
+      "hero-cta1": "Lihat eksperimen ↓", "hero-cta2": "Coba DiRuang Bertumbuh",
+      stat1: "eksperimen aktif", stat2: "sudah lulus dari lab", stat3: "starter kit siap pakai",
+      "exp-kicker": "Eksperimen",
+      "exp-title": "Coba duluan, sebelum jadi produk.",
+      "exp-desc": "Setiap kartu di bawah ini adalah eksperimen nyata yang sedang dikerjakan. Yang berlabel Live bisa langsung dipakai; yang lain masih ditempa di lab.",
+      "chip-all": "Semua", "chip-pay": "Pembayaran", "chip-game": "Game",
+      "tag-soon": "Segera hadir", "tag-lab": "Di lab", "tag-pay": "Pembayaran",
+      "tag-assistant": "Asisten", "tag-security": "Keamanan",
+      "card-diruang-desc": "Platform event organizer: buat event, jual tiket, dan check-in QR. Bouquet Flower, Yoga, Pilates, Fun Run, Baking Class, dan Decoration Cake.",
+      "card-diruang-cta": "Coba sekarang",
+      "card-mybooam-desc": "Situs brand studio — karya, layanan, dan playground interaktif. AI Assistant, pencarian AI, dan Lagoon Playground dengan morph 6 bentuk.",
+      "card-mybooam-cta": "Kunjungi situs",
+      "card-payment-desc": "Crate Rust pembayaran Indonesia: Midtrans Snap/Core, Xendit Invoices, QRIS, virtual account, dan e-wallet — dengan verifikasi webhook SHA-512.",
+      "card-payment-cta": "v0.1.0 — segera di crates.io",
+      "card-themeforge-desc": "Generator tema WordPress yang berjalan lokal: tulis brief, dapat tema utuh. Model gratis, tanpa server mahal.",
+      "card-themeforge-cta": "Di lab — belum dibuka",
+      "card-jarvis-desc": "Model anak Muse: asisten berbahasa Indonesia yang sopan, hemat, dan tahu batas. Fase 1 berjalan di atas Muse Spark 1.3.",
+      "card-jarvis-cta": "Di lab — Fase 1",
+      "card-bounty-desc": "Command center bug bounty lokal: empat agen memindai, menguji, dan melaporkan — semua dari mesin sendiri.",
+      "card-bounty-cta": "Di lab — migrasi Tauri",
+      "card-merge-desc": "Game Unity 6: gabungkan, samarkan, dan selesaikan puzzle heksagonal. Sprint demi sprint, teruji 59/59.",
+      "card-merge-cta": "Di lab — Sprint 2",
+      "card-video-desc": "Editor video gaya CapCut di web: naskah → video → suara → lip-sync → edit. Alur drama, bukan sekadar potong-klip.",
+      "card-video-cta": "Di lab — MVP",
+      "st-kicker": "Starter Kit", "st-title": "Mulai dari sini.",
+      "st-desc": "Tiga fondasi yang dipakai hampir semua eksperimen di atas — siap dipakai untuk proyekmu sendiri.",
+      "st1-title": "payment-id — pembayaran Indonesia untuk Rust",
+      "st1-desc": "Satu trait kecil di atas provider yang memang dipakai di Indonesia. Midtrans dan Xendit, QRIS, virtual account, e-wallet, plus verifikasi webhook.",
+      "st2-title": "Rust Axum + SvelteKit — stack situs MYBOOAM",
+      "st2-desc": "Backend Rust (Axum + SQLx) di Cloudflare Workers, database Neon Postgres, frontend SvelteKit. Pola yang sama menjalankan mybooam.my.id dan event.mybooam.my.id.",
+      "st3-title": "DiRuang Bertumbuh — starter platform event",
+      "st3-desc": "Event, tiket, kupon, dan check-in QR dengan checkout Midtrans dan pengiriman email Resend. Titik awal kalau kamu mau membangun EO sendiri.",
+      "ab-kicker": "Tentang Labs",
+      "ab-title": "Setiap eksperimen berawal dari ide yang berani.",
+      "ab-p1": "Di MYBOOAM Labs, ide tidak langsung jadi produk. Ia dicoba dulu — dibangun kecil, diuji di depan orang, lalu diputuskan: <strong>dilanjutkan, diubah, atau ditinggalkan.</strong> Eksperimen yang bertahan akan tumbuh jadi produk yang kamu pakai setiap hari.",
+      "ab-p2": "Masukanmu membentuk arahnya. Coba yang live, dan kabari apa yang berhasil — dan apa yang belum.",
+      rule1: "<b>Dibangun kecil, diuji nyata.</b> Tidak ada eksperimen yang hanya jadi slide.",
+      rule2: "<b>Jujur soal status.</b> Live berarti bisa dipakai; Di lab berarti masih ditempa.",
+      rule3: "<b>Yang lulus, keluar dari lab.</b> Begitu matang, eksperimen jadi produk mandiri.",
+      "grad-kicker": "Setelah lulus dari lab",
+      "grad1-desc": "Platform event live — checkout Midtrans terbukti ujung ke ujung, dari Snap sampai QR tiket.",
+      "grad1-was": "Dulu: eksperimen checkout · Kini: event.mybooam.my.id",
+      "grad2-desc": "Situs brand studio — AI Assistant, pencarian AI, dan Lagoon Playground yang dulu semuanya eksperimen.",
+      "grad2-was": "Dulu: eksperimen situs · Kini: mybooam.my.id",
+      "foot-desc": "Rumah eksperimen mybooam. Coba duluan, beri masukan, dan bantu bentuk produk berikutnya.",
+      "foot-products": "Produk", "foot-pages": "Halaman",
+      "foot-copy": "© 2026 MYBOOAM Labs — dibuat dengan rasa ingin tahu.",
+      "foot-note": "Terinspirasi strukturnya dari labs.google — isi dan karya sepenuhnya MYBOOAM.",
+      copy: "Salin", copied: "Tersalin ✓",
+      count: function(n){ return n + " eksperimen"; }
+    },
+    en: {
+      title: "MYBOOAM Labs — Home of Experiments",
+      "nav-exp": "Experiments", "nav-starter": "Starter Kit", "nav-about": "About",
+      "hero-eyebrow": "The home of mybooam experiments",
+      "hero-h1": "Be the first to <em>try it.</em>",
+      "hero-lede": "<strong>MYBOOAM Labs</strong> is where the newest ideas get tried first — before they become products. Some are live, some are still in the lab, and you can try them all and tell us what you think.",
+      "hero-cta1": "See the experiments ↓", "hero-cta2": "Try DiRuang Bertumbuh",
+      stat1: "active experiments", stat2: "graduated from the lab", stat3: "starter kits ready to use",
+      "exp-kicker": "Experiments",
+      "exp-title": "Try it first, before it becomes a product.",
+      "exp-desc": "Every card below is a real experiment in progress. Anything labelled Live is ready to use; the rest is still being forged in the lab.",
+      "chip-all": "All", "chip-pay": "Payments", "chip-game": "Games",
+      "tag-soon": "Coming soon", "tag-lab": "In the lab", "tag-pay": "Payments",
+      "tag-assistant": "Assistant", "tag-security": "Security",
+      "card-diruang-desc": "Event organizer platform: create events, sell tickets, and check in with QR. Bouquet Flower, Yoga, Pilates, Fun Run, Baking Class, and Decoration Cake.",
+      "card-diruang-cta": "Try it now",
+      "card-mybooam-desc": "The studio's brand site — work, services, and an interactive playground. AI Assistant, AI search, and the Lagoon Playground with a 6-shape morph.",
+      "card-mybooam-cta": "Visit the site",
+      "card-payment-desc": "A Rust crate for Indonesian payments: Midtrans Snap/Core, Xendit Invoices, QRIS, virtual accounts, and e-wallets — with SHA-512 webhook verification.",
+      "card-payment-cta": "v0.1.0 — coming soon on crates.io",
+      "card-themeforge-desc": "A WordPress theme generator that runs locally: write a brief, get a whole theme. Free models, no expensive server.",
+      "card-themeforge-cta": "In the lab — not open yet",
+      "card-jarvis-desc": "A child model of Muse: a polite, frugal Indonesian-language assistant that knows its limits. Phase 1 runs on Muse Spark 1.3.",
+      "card-jarvis-cta": "In the lab — Phase 1",
+      "card-bounty-desc": "A local bug-bounty command center: four agents scan, test, and report — all from your own machine.",
+      "card-bounty-cta": "In the lab — Tauri migration",
+      "card-merge-desc": "A Unity 6 game: merge, mask, and solve hexagonal puzzles. Sprint by sprint, tested 59/59.",
+      "card-merge-cta": "In the lab — Sprint 2",
+      "card-video-desc": "A CapCut-style video editor on the web: script → video → voice → lip-sync → edit. A drama flow, not just clip-trimming.",
+      "card-video-cta": "In the lab — MVP",
+      "st-kicker": "Starter Kit", "st-title": "Start here.",
+      "st-desc": "Three foundations behind almost every experiment above — ready to use in your own project.",
+      "st1-title": "payment-id — Indonesian payments for Rust",
+      "st1-desc": "One small trait over the providers Indonesians actually use. Midtrans and Xendit, QRIS, virtual accounts, e-wallets, plus webhook verification.",
+      "st2-title": "Rust Axum + SvelteKit — the MYBOOAM site stack",
+      "st2-desc": "A Rust backend (Axum + SQLx) on Cloudflare Workers, Neon Postgres database, SvelteKit frontend. The same pattern runs mybooam.my.id and event.mybooam.my.id.",
+      "st3-title": "DiRuang Bertumbuh — event platform starter",
+      "st3-desc": "Events, tickets, coupons, and QR check-in with Midtrans checkout and Resend email. A starting point if you want to build your own EO.",
+      "ab-kicker": "About Labs",
+      "ab-title": "Every experiment starts with a bold idea.",
+      "ab-p1": "At MYBOOAM Labs, an idea does not go straight to product. It gets tried first — built small, tested in front of people, then decided: <strong>continued, changed, or dropped.</strong> The experiments that survive grow into products you use every day.",
+      "ab-p2": "Your feedback shapes where they go. Try what's live, and tell us what worked — and what didn't.",
+      rule1: "<b>Built small, tested for real.</b> No experiment is just a slide deck.",
+      rule2: "<b>Honest about status.</b> Live means usable; In the lab means still being forged.",
+      rule3: "<b>What graduates, leaves the lab.</b> Once mature, an experiment becomes a product of its own.",
+      "grad-kicker": "After graduating from the lab",
+      "grad1-desc": "A live event platform — Midtrans checkout proven end to end, from Snap to ticket QR.",
+      "grad1-was": "Then: a checkout experiment · Now: event.mybooam.my.id",
+      "grad2-desc": "The studio's brand site — AI Assistant, AI search, and the Lagoon Playground were all experiments once.",
+      "grad2-was": "Then: a site experiment · Now: mybooam.my.id",
+      "foot-desc": "The home of mybooam experiments. Try first, give feedback, and help shape the next product.",
+      "foot-products": "Products", "foot-pages": "Pages",
+      "foot-copy": "© 2026 MYBOOAM Labs — made with curiosity.",
+      "foot-note": "Structure inspired by labs.google — the content and work are entirely MYBOOAM.",
+      copy: "Copy", copied: "Copied ✓",
+      count: function(n){ return n + (n === 1 ? " experiment" : " experiments"); }
+    }
+  };
+
+  var countEl = document.getElementById('count');
+  var visibleCount = 8;
+  var lang = 'id';
+  try {
+    lang = localStorage.getItem('labs-lang') ||
+      (((navigator.language || 'id').toLowerCase().indexOf('en') === 0) ? 'en' : 'id');
+  } catch (e) { lang = 'id'; }
+  if (STRINGS[lang] === undefined) lang = 'id';
+
+  function setCount(n){
+    visibleCount = n;
+    countEl.textContent = STRINGS[lang].count(n);
+  }
+  function applyLang(l){
+    lang = l;
+    document.documentElement.lang = l;
+    document.title = STRINGS[l].title;
+    document.querySelectorAll('[data-i18n]').forEach(function(el){
+      var v = STRINGS[l][el.getAttribute('data-i18n')];
+      if (v !== undefined) el.innerHTML = v;
+    });
+    document.querySelectorAll('.lang-btn').forEach(function(b){
+      b.setAttribute('aria-pressed', b.getAttribute('data-lang') === l ? 'true' : 'false');
+    });
+    document.querySelectorAll('.copy').forEach(function(b){ b.textContent = STRINGS[l].copy; });
+    try { localStorage.setItem('labs-lang', l); } catch (e) {}
+    setCount(visibleCount);
+  }
+  document.querySelectorAll('.lang-btn').forEach(function(btn){
+    btn.addEventListener('click', function(){ applyLang(btn.getAttribute('data-lang')); });
+  });
+
   // Filter eksperimen
   var chips = document.querySelectorAll('.chip[data-filter]');
   var cards = document.querySelectorAll('#grid .card');
-  var count = document.getElementById('count');
   chips.forEach(function(chip){
     chip.addEventListener('click', function(){
       chips.forEach(function(c){ c.setAttribute('aria-pressed','false'); });
@@ -424,14 +581,14 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
         card.classList.toggle('hidden', !show);
         if (show) n++;
       });
-      count.textContent = n + (n === 1 ? ' eksperimen' : ' eksperimen');
+      setCount(n);
     });
   });
   // Salin perintah starter kit
   document.querySelectorAll('.copy').forEach(function(btn){
     btn.addEventListener('click', function(){
       var text = btn.getAttribute('data-copy');
-      function done(){ btn.textContent = 'Tersalin ✓'; setTimeout(function(){ btn.textContent = 'Salin'; }, 1600); }
+      function done(){ btn.textContent = STRINGS[lang].copied; setTimeout(function(){ btn.textContent = STRINGS[lang].copy; }, 1600); }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(text).then(done, function(){ fallback(); });
       } else { fallback(); }
@@ -443,6 +600,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
       }
     });
   });
+  applyLang(lang);
 })();
 </script>
 </body>
