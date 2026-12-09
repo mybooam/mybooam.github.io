@@ -16,6 +16,9 @@ Live: **https://mybooam.github.io**
   Inggris (kamus `STRINGS` di `<script>`), pilihan tersimpan di
   `localStorage`, dan default mengikuti bahasa browser bila belum pernah
   dipilih.
+- Saklar lampu di header (ikon bulan/matahari): mode gelap (default) dan mode
+  terang krem `#F4EFE6` + merah, pilihan tersimpan di `localStorage`, default
+  mengikuti `prefers-color-scheme` bila belum pernah dipilih.
 - Palet MYBOOAM: krem `#F4EFE6`, merah `#E8381C`, di atas latar gelap ala Labs.
 
 ## Menambah eksperimen baru
