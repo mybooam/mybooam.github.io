@@ -27,8 +27,14 @@ Live: **https://mybooam.github.io**
 - Animasi: hero masuk bertahap saat halaman dimuat, kartu dan seksi muncul
   halus (fade + naik) saat di-scroll dengan IntersectionObserver dan jeda
   berurutan per kolom, huruf besar kartu membesar sedikit saat hover, ticker
-  berhenti saat diarahkan kursor. Semua animasi mati bila
-  `prefers-reduced-motion` aktif, dan konten tetap terlihat penuh tanpa JS.
+  berhenti saat diarahkan kursor. Ganti filter kini memutar ulang animasi
+  masuk kartu yang tampil.
+- Animasi mouse (hanya pointer halus, bukan sentuhan): kursor kustom berupa
+  titik + cincin yang mengikuti mouse dan membesar di atas tautan/tombol/
+  kartu, tombol magnetik yang tertarik sedikit ke arah kursor, parallax
+  halus isi hero, dan tilt 3D kartu eksperimen mengikuti posisi mouse.
+  Semua animasi mati bila `prefers-reduced-motion` aktif, dan konten tetap
+  terlihat penuh tanpa JS.
 - Palet MYBOOAM: krem `#F4EFE6`, merah `#E8381C`, di atas latar gelap ala Labs.
 
 ## Menambah eksperimen baru
