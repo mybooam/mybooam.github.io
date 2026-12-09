@@ -19,6 +19,11 @@ Live: **https://mybooam.github.io**
 - Saklar lampu di header (ikon bulan/matahari): mode gelap (default) dan mode
   terang krem `#F4EFE6` + merah, pilihan tersimpan di `localStorage`, default
   mengikuti `prefers-color-scheme` bila belum pernah dipilih.
+- Gaya agency ala situs MINT di reel Instagram (gelap + aksen hijau, tanpa
+  menyalin teks/logo/aset MINT): aksen utama mode gelap hijau mint `#4ADE80`
+  (mode terang tetap merah MYBOOAM), ticker teknologi berjalan di bawah hero,
+  pita pernyataan "Coba. Bangun. Luncurkan.", seksi FAQ (5 pertanyaan), dan
+  pita kontak di akhir halaman.
 - Palet MYBOOAM: krem `#F4EFE6`, merah `#E8381C`, di atas latar gelap ala Labs.
 
 ## Menambah eksperimen baru
