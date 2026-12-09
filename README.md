@@ -10,7 +10,7 @@ Live: **https://mybooam.github.io**
 ## Isi
 
 - `index.html` — satu halaman statis, tanpa build step. HTML + CSS + JS seperlunya.
-- Filter eksperimen (Semua / Web / AI / Pembayaran / Game / Film) dan tombol
+- Filter eksperimen (Semua / Web / AI / Pembayaran / Game) dan tombol
   salin untuk perintah starter kit.
 - Palet MYBOOAM: krem `#F4EFE6`, merah `#E8381C`, di atas latar gelap ala Labs.
 
@@ -18,7 +18,7 @@ Live: **https://mybooam.github.io**
 
 Salin satu blok `<article class="card" …>` di dalam `#grid`, lalu isi:
 
-- `data-cat` — salah satu: `web`, `ai`, `pembayaran`, `game`, `film`
+- `data-cat` — salah satu: `web`, `ai`, `pembayaran`, `game`
   (tambahkan tombol filter baru di `.filters` bila kategorinya baru).
 - `visual v-*` — varian warna: `v-red`, `v-moss`, `v-olive`, `v-sage`,
   `v-sand`, `v-clay`, `v-ochre`, `v-ink`, `v-plum`.
