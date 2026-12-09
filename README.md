@@ -24,6 +24,11 @@ Live: **https://mybooam.github.io**
   (mode terang tetap merah MYBOOAM), ticker teknologi berjalan di bawah hero,
   pita pernyataan "Coba. Bangun. Luncurkan.", seksi FAQ (5 pertanyaan), dan
   pita kontak di akhir halaman.
+- Animasi: hero masuk bertahap saat halaman dimuat, kartu dan seksi muncul
+  halus (fade + naik) saat di-scroll dengan IntersectionObserver dan jeda
+  berurutan per kolom, huruf besar kartu membesar sedikit saat hover, ticker
+  berhenti saat diarahkan kursor. Semua animasi mati bila
+  `prefers-reduced-motion` aktif, dan konten tetap terlihat penuh tanpa JS.
 - Palet MYBOOAM: krem `#F4EFE6`, merah `#E8381C`, di atas latar gelap ala Labs.
 
 ## Menambah eksperimen baru

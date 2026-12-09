@@ -213,6 +213,20 @@ section{padding:72px 0}
   border-radius:999px;padding:7px 14px;font-size:13px;font-weight:600;cursor:pointer;font-family:inherit}
 .copy:hover{border-color:var(--muted)}
 
+/* animasi */
+.hero .eyebrow,.hero h1,.hero .lede,.hero .hero-actions,.hero .hero-meta{animation:rise .8s cubic-bezier(.2,.7,.2,1) both}
+.hero h1{animation-delay:.08s}
+.hero .lede{animation-delay:.16s}
+.hero .hero-actions{animation-delay:.24s}
+.hero .hero-meta{animation-delay:.32s}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:none}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1);transition-delay:var(--rd,0s)}
+.reveal.in{opacity:1;transform:none}
+.card.reveal{transition:opacity .7s ease,transform .7s cubic-bezier(.2,.7,.2,1),border-color .2s;transition-delay:var(--rd,0s)}
+.card.reveal.in:hover{transform:translateY(-3px)}
+.visual .mono-mark{transition:transform .45s ease}
+.card:hover .mono-mark{transform:scale(1.07)}
+
 /* footer */
 footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
 .foot{display:flex;justify-content:space-between;gap:32px;flex-wrap:wrap}
@@ -224,7 +238,7 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
 .foot .label{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--faint);margin-bottom:4px}
 .small{margin-top:36px;padding-top:20px;border-top:1px solid var(--line);font-size:13px;color:var(--faint);
   display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.card{transition:none}.hero .eyebrow,.hero h1,.hero .lede,.hero .hero-actions,.hero .hero-meta{animation:none}.reveal{opacity:1;transform:none;transition:none}.ticker-track{animation:none}}
 </style>
 </head>
 <body>
@@ -739,6 +753,25 @@ footer{border-top:1px solid var(--line);padding:48px 0 56px;color:var(--muted)}
     applyTheme(theme === 'dark' ? 'light' : 'dark');
   });
   applyTheme(theme);
+
+  // Animasi reveal saat scroll (kelas ditambah lewat JS, jadi tanpa JS konten tetap terlihat)
+  var revealEls = document.querySelectorAll('.section-head, #grid .card, .starter, .grad-card, .faq details, .statement h2, .cta-band h2, .cta-band p, .cta-band .hero-actions');
+  var reduceMotion = false;
+  try { reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  revealEls.forEach(function(el){ el.classList.add('reveal'); });
+  document.querySelectorAll('#grid .card').forEach(function(card, i){
+    card.style.setProperty('--rd', ((i % 3) * 0.08) + 's');
+  });
+  if (reduceMotion || !('IntersectionObserver' in window)) {
+    revealEls.forEach(function(el){ el.classList.add('in'); });
+  } else {
+    var io = new window.IntersectionObserver(function(entries){
+      entries.forEach(function(entry){
+        if (entry.isIntersecting) { entry.target.classList.add('in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    revealEls.forEach(function(el){ io.observe(el); });
+  }
 
   // Filter eksperimen
   var chips = document.querySelectorAll('.chip[data-filter]');
